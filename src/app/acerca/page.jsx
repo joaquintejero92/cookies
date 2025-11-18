@@ -2,10 +2,15 @@ import { getCookie } from "@/lib/cookies";
 import { Logout } from "@/components/forms";
 import { logout } from "@/lib/actions";
 import Link from "next/link";
-
+import { redirect } from "next/navigation";
 
 async function AcercaPage() {    
     const session = await getCookie('session');
+
+    // ❗ Si NO hay sesión, no puede acceder
+    if (!session) {
+        redirect("/");
+    }
 
     return (
         <>
@@ -14,8 +19,9 @@ async function AcercaPage() {
                     Acerca de ...
                 </Link>
             </div>
+
             <div className="text-center">
-                <Link href="/" className="font-bold  text-blue-600 hover:underline" >
+                <Link href="/" className="font-bold text-blue-600 hover:underline" >
                     Ir a Página principal
                 </Link>
             </div>
@@ -25,10 +31,10 @@ async function AcercaPage() {
                 <pre className="p-4 bg-slate-100 rounded-md">
                     {JSON.stringify(session, null, 2)}
                 </pre>
+
                 { session && <Logout action={logout} /> }
             </div>
         </>
-
     );
 }
 

@@ -2,10 +2,15 @@ import { getCookie } from "@/lib/cookies";
 import { Logout } from "@/components/forms";
 import { logout } from "@/lib/actions";
 import Link from "next/link";
-
+import { redirect } from "next/navigation";
 
 async function Dashboard() {
     const session = await getCookie('session');
+
+    // ❗ Si no hay sesión, redirigimos al usuario
+    if (!session) {
+        redirect("/");
+    }
 
     return (
         <>
@@ -14,8 +19,9 @@ async function Dashboard() {
                     Dashboard
                 </Link>
             </div>
+
             <div className="text-center">
-                <Link href="/" className="font-bold  text-blue-600 hover:underline" >
+                <Link href="/" className="font-bold text-blue-600 hover:underline" >
                     Ir a Página principal
                 </Link>
             </div>
@@ -25,10 +31,9 @@ async function Dashboard() {
                 <pre className="p-4 bg-slate-100 rounded-md">
                     {JSON.stringify(session, null, 2)}
                 </pre>
+
                 { session && <Logout action={logout} /> }
             </div>
-           
-
         </>
     );
 }
